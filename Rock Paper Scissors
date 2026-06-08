@@ -1,0 +1,47 @@
+import random
+
+def options():
+    print("1 - rock")
+    print('2 - paper')
+    print("3 - scissors")
+
+win = 0
+lost = 0
+draw = 0
+
+prompt = "\nWelcome to rock paper scissors!"
+prompt += "\nEnter '0' to leave, now input 1-3 to move: "
+
+while True:
+    move = int(input(prompt))
+    
+    bot_move = random.randint(1,3)
+    
+    if move == 0:
+        print(f"You've won {win} times.")
+        print(f"You've lost {lost} times.")
+        print(f"You've drawn {draw} times.")
+        print("Well done!")
+        break
+    elif move == bot_move:
+        print("You've tied!")
+        print(f"the both chose the same move!")
+        draw += 1
+    elif move == 1 and bot_move == 3:
+        print("You've win, the bot chose scissors!")
+        win += 1
+    elif move == 2 and bot_move == 1:
+        print("You've win, the bot chose rock!")
+        win += 1
+    elif move == 3 and bot_move == 2:
+        print("You've win, the bot chose paper!")
+        win += 1
+    elif bot_move == 1 and move == 3:
+        print("You've lost, the bot chose rock!")
+        lost += 1
+    elif bot_move == 2 and move == 1:
+        print("You've lost, the bot chose paper!")
+        lost += 1
+    elif bot_move == 3 and move == 2:
+        print("You've lost, the bot chose scissors!")
+        lost += 1
